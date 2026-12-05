@@ -1,0 +1,312 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Optic Camera — Viewfinder</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="001308b5f701926b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#ACC7FF',
+        'on-primary': '#002F67',
+        'primary-container': '#4E8FF8',
+        'on-primary-container': '#002657',
+        'secondary': '#B2C7F5',
+        'on-secondary': '#1A3056',
+        'secondary-container': '#344970',
+        'on-secondary-container': '#D7E2FF',
+        'tertiary': '#FFB875',
+        'on-tertiary': '#4B2800',
+        'tertiary-container': '#D47B03',
+        'on-tertiary-container': '#2D2A28',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'background': '#11131A',
+        'on-background': '#E1E2EB',
+        'surface': '#11131A',
+        'surface-container-lowest': '#0B0E14',
+        'surface-container-low': '#191C22',
+        'surface-container': '#1D2026',
+        'surface-container-high': '#272A31',
+        'surface-container-highest': '#32353C',
+        'on-surface': '#E1E2EB',
+        'on-surface-variant': '#C2C6D5',
+        'outline': '#8C909E',
+        'outline-variant': '#424753',
+        'scrim': '#000000',
+        'shutter-accent': '#F28B82',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'shutter-press': '100ms',
+        'reticle-focus': '180ms',
+      },
+      transitionDelay: {
+        'shutter-press': '0ms',
+        'reticle-focus': '0ms',
+      },
+      transitionTimingFunction: {
+        'shutter-press': 'ease-out',
+        'reticle-focus': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <main class="relative min-h-screen w-full bg-surface-container-lowest flex flex-col justify-between overflow-hidden select-none">
+
+    <!-- Live Viewfinder Feed -->
+    <div class="absolute inset-0 z-0 overflow-hidden bg-surface-container-lowest">
+      <img id="viewfinder-image" src="https://lh3.googleusercontent.com/aida/ALJJyrB_6ErjrsVEZs3_xaCK4g1WpDybbfJyWA0wFBYjhqC9hO5BB65Vbw8J9GyU0k419EstCUc_I40oJ9maeRWLGK4XT3fvAal1JRfvXng8KJeL8ZoasH-p4DO8t6K8NzDaxClZ78Im5WivD3FeVMqx1b2v1pERAl5Ua0wmhObPQXjRyWUu8ud7EAXnwMN7RtN6SEY1YKCo4-iRBzw_XMHvxb4B_-ciymANEML1sDy2hbyEnvaz7wHe9cObkoFdpCd2c8Y" alt="Live camera viewfinder showing urban street at dusk" class="w-full h-full object-cover transition-transform duration-reticle-focus ease-reticle-focus scale-100" data-stitch-original-src="fe6d6518cc48a4ab===../../images/viewfinder_street_dusk.jpg">
+      <!-- Subtle top & bottom gradient scrims for control legibility -->
+      <div class="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-scrim/70 to-transparent pointer-events-none"></div>
+      <div class="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-scrim/85 via-scrim/45 to-transparent pointer-events-none"></div>
+    </div>
+
+    <!-- Optional 3x3 Rule of Thirds Grid Overlay -->
+    <div id="grid-overlay" class="hidden absolute inset-0 z-10 pointer-events-none grid grid-cols-3 grid-rows-3">
+      <div class="border-r border-b border-on-surface/20"></div>
+      <div class="border-r border-b border-on-surface/20"></div>
+      <div class="border-b border-on-surface/20"></div>
+      <div class="border-r border-b border-on-surface/20"></div>
+      <div class="border-r border-b border-on-surface/20"></div>
+      <div class="border-b border-on-surface/20"></div>
+      <div class="border-r border-on-surface/20"></div>
+      <div class="border-r border-on-surface/20"></div>
+      <div></div>
+    </div>
+
+    <!-- Shutter Capture Flash Overlay -->
+    <div id="shutter-flash" class="pointer-events-none absolute inset-0 z-30 bg-scrim opacity-0 transition-opacity duration-shutter-press ease-shutter-press"></div>
+
+    <!-- Top Control Bar -->
+    <header class="relative z-20 flex items-start justify-between px-page-margin pt-gutter-md">
+      <!-- Top-Left: Last Captured Photo / Gallery Preview -->
+      <a id="gallery-button" href="../photo-gallery/PhotoGallery.html" aria-label="Open recent photo in gallery" class="relative block w-12 h-12 rounded-md overflow-hidden border border-outline-variant bg-surface-container-low transition-transform duration-shutter-press ease-shutter-press active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrC1jwYaFA8bP9updQcdvSDqIGZ10I7EHL-g_zaEze4IVt_SKxyoX6GcLoe0Kq3Lp9xWhWyIJ4MrEEznFPIGbjLr7adLcLH3YxdnsvmlmI0frzKfzzDmYu_peq0fdIj-_aqENkSzpaC-2IXBiwaAWUKgT5vCwM4gA0rS4EwicmpSaaFoHJatnWWK_0IQA9RKDGoIrg9nLb_A0FP--3TzHqV7vadluCvpSg98NFIfS7e-i9VJz-I_DyOPBBSZYQ" alt="Most recent captured photo" class="w-full h-full object-cover" data-stitch-original-src="b7008d2e8aebc128===../../images/gallery_thumb_city.jpg">
+      </a>
+
+      <!-- Top-Right: Settings, Flash, Timer -->
+      <div class="flex items-center gap-gutter-sm">
+        <!-- Timer Pill Indicator (shown when timer is active) -->
+        <span id="timer-badge" class="hidden items-center gap-1 rounded-full bg-tertiary-container text-on-tertiary-container px-2.5 py-1 font-mono text-mono-sm tabular-nums">
+          <span data-design-text-token="mono-sm" id="timer-badge-text">3s</span>
+        </span>
+
+        <!-- Settings Button -->
+        <a id="settings-button" href="../camera-settings/CameraSettings.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Camera settings" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest/75 text-on-surface border border-outline-variant/60 transition-transform duration-shutter-press ease-shutter-press hover:bg-surface-container-high active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-title-md">settings</span>
+        </a>
+
+        <!-- Flash Button -->
+        <button id="flash-button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Flash mode: Auto" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest/75 text-tertiary border border-outline-variant/60 transition-transform duration-shutter-press ease-shutter-press hover:bg-surface-container-high active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span id="flash-icon" class="material-symbols-outlined text-title-md">flash_auto</span>
+        </button>
+
+        <!-- Timer Button -->
+        <button id="timer-button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Timer: Off" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest/75 text-on-surface border border-outline-variant/60 transition-transform duration-shutter-press ease-shutter-press hover:bg-surface-container-high active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span id="timer-icon" class="material-symbols-outlined text-title-md">timer_off</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Center Focus Reticle -->
+    <div class="relative z-10 flex-1 flex items-center justify-center pointer-events-none">
+      <div id="focus-reticle" class="transition-transform duration-reticle-focus ease-reticle-focus">
+        <!-- COMPONENT: icon-decorative -->
+        <svg data-component-id="icon-decorative" data-component-type="icon" data-component-variant="decorative" aria-hidden="true" viewBox="0 0 80 80" class="w-24 h-24 text-on-surface/55" fill="none" stroke="currentColor" stroke-width="1.25">
+          <circle cx="40" cy="40" r="34"></circle>
+          <circle cx="40" cy="40" r="28" stroke-opacity="0.45"></circle>
+          <line x1="40" y1="8" x2="40" y2="72" stroke-opacity="0.45"></line>
+          <line x1="8" y1="40" x2="72" y2="40" stroke-opacity="0.45"></line>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Bottom Controls: Zoom Presets + Shutter Dock -->
+    <footer class="relative z-20 flex flex-col items-center gap-gutter-lg px-page-margin pb-gutter-xl">
+
+      <!-- Optical Zoom Preset Pills -->
+      <div role="group" aria-label="Zoom presets" class="inline-flex items-center gap-gutter-xs rounded-full bg-surface-container-lowest/80 border border-outline-variant/60 p-1">
+        <button type="button" data-zoom="0.6" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="zoom-pill inline-flex items-center justify-center rounded-full text-on-surface-variant px-3 py-1 font-mono text-mono-md tabular-nums transition-colors duration-shutter-press ease-shutter-press hover:bg-surface-container-high">
+          <span data-design-text-token="mono-md">0.6x</span>
+        </button>
+
+        <button type="button" data-zoom="1" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" class="zoom-pill inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-3.5 py-1 font-mono text-mono-md tabular-nums transition-colors duration-shutter-press ease-shutter-press">
+          <span data-design-text-token="mono-md">1x</span>
+        </button>
+
+        <button type="button" data-zoom="2" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="zoom-pill inline-flex items-center justify-center rounded-full text-on-surface-variant px-3 py-1 font-mono text-mono-md tabular-nums transition-colors duration-shutter-press ease-shutter-press hover:bg-surface-container-high">
+          <span data-design-text-token="mono-md">2x</span>
+        </button>
+      </div>
+
+      <!-- Primary Shutter Dock -->
+      <div class="w-full max-w-xs flex items-center justify-between">
+        <!-- Left: Grid Toggle -->
+        <button id="grid-button" data-component-id="button-icon-dock" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle framing grid" aria-pressed="false" class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-surface-container-low/85 text-on-surface border border-outline-variant transition-transform duration-shutter-press ease-shutter-press hover:bg-surface-container-high active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-headline-lg-mobile">grid_on</span>
+        </button>
+
+        <!-- Center: Tactile Shutter Button -->
+        <button id="shutter-button" type="button" aria-label="Take photo" class="group relative inline-flex items-center justify-center w-20 h-20 rounded-full bg-secondary-container/70 border-2 border-primary/60 p-1.5 transition-transform duration-shutter-press ease-shutter-press active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+          <span class="w-full h-full rounded-full bg-on-surface/90 border-2 border-shutter-accent transition-transform duration-shutter-press ease-shutter-press group-active:scale-90"></span>
+        </button>
+
+        <!-- Right: Flip Camera -->
+        <button id="flip-button" data-component-id="button-icon-dock" data-component-type="button" data-component-variant="icon" type="button" aria-label="Switch front or rear camera" class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-surface-container-low/85 text-on-surface border border-outline-variant transition-transform duration-shutter-press ease-shutter-press hover:bg-surface-container-high active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-headline-lg-mobile">cameraswitch</span>
+        </button>
+      </div>
+
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      const viewfinderImage = document.getElementById('viewfinder-image');
+      const zoomPills = document.querySelectorAll('.zoom-pill');
+      const flashBtn = document.getElementById('flash-button');
+      const flashIcon = document.getElementById('flash-icon');
+      const timerBtn = document.getElementById('timer-button');
+      const timerIcon = document.getElementById('timer-icon');
+      const timerBadge = document.getElementById('timer-badge');
+      const timerBadgeText = document.getElementById('timer-badge-text');
+      const gridBtn = document.getElementById('grid-button');
+      const gridOverlay = document.getElementById('grid-overlay');
+      const shutterBtn = document.getElementById('shutter-button');
+      const shutterFlash = document.getElementById('shutter-flash');
+
+      const zoomScales = { '0.6': 'scale-100', '1': 'scale-110', '2': 'scale-125' };
+      zoomPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const z = pill.dataset.zoom;
+          zoomPills.forEach((p) => {
+            p.setAttribute('aria-pressed', 'false');
+            p.classList.remove('bg-primary', 'text-on-primary', 'px-3.5');
+            p.classList.add('text-on-surface-variant', 'px-3');
+          });
+          pill.setAttribute('aria-pressed', 'true');
+          pill.classList.remove('text-on-surface-variant', 'px-3');
+          pill.classList.add('bg-primary', 'text-on-primary', 'px-3.5');
+
+          viewfinderImage.classList.remove('scale-100', 'scale-110', 'scale-125');
+          viewfinderImage.classList.add(zoomScales[z] || 'scale-100');
+        });
+      });
+
+      const flashModes = [
+        { icon: 'flash_auto', label: 'Flash mode: Auto', active: true },
+        { icon: 'flash_on', label: 'Flash mode: On', active: true },
+        { icon: 'flash_off', label: 'Flash mode: Off', active: false },
+      ];
+      let flashIdx = 0;
+      flashBtn.addEventListener('click', () => {
+        flashIdx = (flashIdx + 1) % flashModes.length;
+        const mode = flashModes[flashIdx];
+        flashIcon.textContent = mode.icon;
+        flashBtn.setAttribute('aria-label', mode.label);
+        flashBtn.classList.toggle('text-tertiary', mode.active);
+        flashBtn.classList.toggle('text-on-surface', !mode.active);
+      });
+
+      const timerModes = [
+        { icon: 'timer_off', label: 'Timer: Off', text: null },
+        { icon: 'timer_3', label: 'Timer: 3 seconds', text: '3s' },
+        { icon: 'timer_10', label: 'Timer: 10 seconds', text: '10s' },
+      ];
+      let timerIdx = 0;
+      timerBtn.addEventListener('click', () => {
+        timerIdx = (timerIdx + 1) % timerModes.length;
+        const mode = timerModes[timerIdx];
+        timerIcon.textContent = mode.icon;
+        timerBtn.setAttribute('aria-label', mode.label);
+        if (mode.text) {
+          timerBadgeText.textContent = mode.text;
+          timerBadge.classList.remove('hidden');
+          timerBadge.classList.add('inline-flex');
+          timerBtn.classList.add('text-tertiary');
+          timerBtn.classList.remove('text-on-surface');
+        } else {
+          timerBadge.classList.add('hidden');
+          timerBadge.classList.remove('inline-flex');
+          timerBtn.classList.remove('text-tertiary');
+          timerBtn.classList.add('text-on-surface');
+        }
+      });
+
+      gridBtn.addEventListener('click', () => {
+        const isOn = gridBtn.getAttribute('aria-pressed') === 'true';
+        gridBtn.setAttribute('aria-pressed', String(!isOn));
+        gridOverlay.classList.toggle('hidden', isOn);
+        gridBtn.classList.toggle('text-primary', !isOn);
+        gridBtn.classList.toggle('text-on-surface', isOn);
+      });
+
+      shutterBtn.addEventListener('click', () => {
+        shutterFlash.classList.remove('opacity-0');
+        shutterFlash.classList.add('opacity-70');
+        setTimeout(() => {
+          shutterFlash.classList.remove('opacity-70');
+          shutterFlash.classList.add('opacity-0');
+        }, 110);
+      });
+    })();
+  </script>
+
+
+</body></html>

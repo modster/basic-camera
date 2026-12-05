@@ -1,0 +1,6 @@
+{
+  "name": "Optic Camera",
+  "description": "Precision CameraX viewfinder, photo gallery with full-bleed detail viewer, and camera settings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

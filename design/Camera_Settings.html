@@ -1,0 +1,311 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Optic Camera — Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="001308b5f701926b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#ACC7FF',
+        'on-primary': '#002F67',
+        'primary-container': '#4E8FF8',
+        'on-primary-container': '#002657',
+        'secondary': '#B2C7F5',
+        'on-secondary': '#1A3056',
+        'secondary-container': '#344970',
+        'on-secondary-container': '#D7E2FF',
+        'tertiary': '#FFB875',
+        'on-tertiary': '#4B2800',
+        'tertiary-container': '#D47B03',
+        'on-tertiary-container': '#2D2A28',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'background': '#11131A',
+        'on-background': '#E1E2EB',
+        'surface': '#11131A',
+        'surface-container-lowest': '#0B0E14',
+        'surface-container-low': '#191C22',
+        'surface-container': '#1D2026',
+        'surface-container-high': '#272A31',
+        'surface-container-highest': '#32353C',
+        'on-surface': '#E1E2EB',
+        'on-surface-variant': '#C2C6D5',
+        'outline': '#8C909E',
+        'outline-variant': '#424753',
+        'scrim': '#000000',
+        'shutter-accent': '#F28B82',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'shutter-press': '100ms',
+        'reticle-focus': '180ms',
+      },
+      transitionDelay: {
+        'shutter-press': '0ms',
+        'reticle-focus': '0ms',
+      },
+      transitionTimingFunction: {
+        'shutter-press': 'ease-out',
+        'reticle-focus': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <main class="min-h-screen w-full bg-surface text-on-surface flex flex-col">
+
+    <!-- Sticky Top Header -->
+    <header class="sticky top-0 z-20 flex items-center justify-between bg-surface/95 border-b border-outline-variant/40 px-page-margin py-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../camera-viewfinder/CameraViewfinder.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to camera" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest/75 text-on-surface border border-outline-variant/60 transition-transform duration-shutter-press ease-shutter-press hover:bg-surface-container-high active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-title-md">arrow_back</span>
+        </a>
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">
+          Settings
+        </h1>
+      </div>
+    </header>
+
+    <!-- Grouped Settings Content -->
+    <div class="flex-1 flex flex-col gap-gutter-lg px-page-margin py-gutter-lg">
+
+      <!-- Section 1: Capture -->
+      <section aria-labelledby="section-capture" class="flex flex-col gap-gutter-sm">
+        <h2 id="section-capture" data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase tracking-wider px-gutter-xs">
+          Capture
+        </h2>
+
+        <div class="rounded-lg bg-surface-container-low border border-outline-variant/50 divide-y divide-outline-variant/40">
+
+          <!-- Aspect Ratio Selector -->
+          <div class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-md">
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Aspect ratio</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">JPEG sensor frame</span>
+            </div>
+
+            <div role="group" aria-label="Aspect ratio" class="inline-flex items-center gap-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant/60 p-1">
+              <button type="button" data-ratio="4:3" aria-pressed="true" class="ratio-pill inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-2.5 py-1 font-mono text-mono-sm tabular-nums transition-colors duration-shutter-press ease-shutter-press">
+                <span data-design-text-token="mono-sm">4:3</span>
+              </button>
+              <button type="button" data-ratio="16:9" aria-pressed="false" class="ratio-pill inline-flex items-center justify-center rounded-full text-on-surface-variant px-2.5 py-1 font-mono text-mono-sm tabular-nums transition-colors duration-shutter-press ease-shutter-press hover:bg-surface-container-high">
+                <span data-design-text-token="mono-sm">16:9</span>
+              </button>
+              <button type="button" data-ratio="1:1" aria-pressed="false" class="ratio-pill inline-flex items-center justify-center rounded-full text-on-surface-variant px-2.5 py-1 font-mono text-mono-sm tabular-nums transition-colors duration-shutter-press ease-shutter-press hover:bg-surface-container-high">
+                <span data-design-text-token="mono-sm">1:1</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Grid Lines Toggle -->
+          <div class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-md">
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Grid lines</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">3×3 rule-of-thirds overlay</span>
+            </div>
+            <button type="button" role="switch" aria-checked="false" aria-label="Toggle grid lines" data-default="false" class="setting-toggle relative inline-flex items-center w-12 h-7 rounded-full bg-surface-container-highest border border-outline-variant p-0.5 transition-colors duration-shutter-press ease-shutter-press focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <span class="toggle-thumb w-5 h-5 rounded-full bg-on-surface-variant transition-transform duration-shutter-press ease-shutter-press translate-x-0"></span>
+            </button>
+          </div>
+
+          <!-- Mirror Front Photo Toggle -->
+          <div class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-md">
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Mirror front photo</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Save selfie as previewed</span>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Toggle mirror front photo" data-default="true" class="setting-toggle relative inline-flex items-center w-12 h-7 rounded-full bg-primary border border-primary p-0.5 transition-colors duration-shutter-press ease-shutter-press focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <span class="toggle-thumb w-5 h-5 rounded-full bg-on-primary transition-transform duration-shutter-press ease-shutter-press translate-x-5"></span>
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Section 2: Feedback & Storage -->
+      <section aria-labelledby="section-storage" class="flex flex-col gap-gutter-sm">
+        <h2 id="section-storage" data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase tracking-wider px-gutter-xs">
+          Feedback &amp; Storage
+        </h2>
+
+        <div class="rounded-lg bg-surface-container-low border border-outline-variant/50 divide-y divide-outline-variant/40">
+
+          <!-- Shutter Sound Toggle -->
+          <div class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-md">
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Shutter sound</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Acoustic click on capture</span>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Toggle shutter sound" data-default="true" class="setting-toggle relative inline-flex items-center w-12 h-7 rounded-full bg-primary border border-primary p-0.5 transition-colors duration-shutter-press ease-shutter-press focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <span class="toggle-thumb w-5 h-5 rounded-full bg-on-primary transition-transform duration-shutter-press ease-shutter-press translate-x-5"></span>
+            </button>
+          </div>
+
+          <!-- Save Location Toggle -->
+          <div class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-md">
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Save location</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Embed GPS coordinates in EXIF</span>
+            </div>
+            <button type="button" role="switch" aria-checked="false" aria-label="Toggle save location" data-default="false" class="setting-toggle relative inline-flex items-center w-12 h-7 rounded-full bg-surface-container-highest border border-outline-variant p-0.5 transition-colors duration-shutter-press ease-shutter-press focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <span class="toggle-thumb w-5 h-5 rounded-full bg-on-surface-variant transition-transform duration-shutter-press ease-shutter-press translate-x-0"></span>
+            </button>
+          </div>
+
+          <!-- Save Path -->
+          <div class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-md">
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Save folder</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Internal shared storage</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">DCIM/Optic</span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Section 3: System (isolated at bottom) -->
+      <section aria-labelledby="section-system" class="mt-auto flex flex-col gap-gutter-sm pt-gutter-md">
+        <h2 id="section-system" data-design-text-token="label-sm" class="font-label text-label-sm text-outline uppercase tracking-wider px-gutter-xs">
+          System
+        </h2>
+
+        <div class="rounded-lg bg-surface-container-low border border-outline-variant/50 divide-y divide-outline-variant/40">
+          <button id="reset-button" type="button" class="w-full flex items-center justify-between px-gutter-md py-gutter-md text-left transition-colors duration-shutter-press ease-shutter-press hover:bg-surface-container-high active:bg-surface-container-highest rounded-t-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span data-design-text-token="title-md" class="font-body text-title-md text-error">Reset to defaults</span>
+            <span class="material-symbols-outlined text-title-md text-error">restart_alt</span>
+          </button>
+
+          <div class="flex items-center justify-between px-gutter-md py-gutter-md">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Optic Camera</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline tabular-nums">v1.0.0</span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Subtle Reset Toast -->
+    <div id="reset-toast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-6 inset-x-0 flex justify-center opacity-0 transition-opacity duration-reticle-focus ease-reticle-focus z-30">
+      <span data-design-text-token="label-sm" class="rounded-full bg-surface-container-highest text-on-surface border border-outline-variant px-4 py-2 font-label text-label-sm">
+        Settings restored to defaults
+      </span>
+    </div>
+
+  </main>
+
+  <script>
+    (function () {
+      const ratioPills = document.querySelectorAll('.ratio-pill');
+      const toggles = document.querySelectorAll('.setting-toggle');
+      const resetBtn = document.getElementById('reset-button');
+      const resetToast = document.getElementById('reset-toast');
+
+      function setToggleState(btn, isOn) {
+        btn.setAttribute('aria-checked', String(isOn));
+        const thumb = btn.querySelector('.toggle-thumb');
+        if (isOn) {
+          btn.classList.remove('bg-surface-container-highest', 'border-outline-variant');
+          btn.classList.add('bg-primary', 'border-primary');
+          thumb.classList.remove('bg-on-surface-variant', 'translate-x-0');
+          thumb.classList.add('bg-on-primary', 'translate-x-5');
+        } else {
+          btn.classList.remove('bg-primary', 'border-primary');
+          btn.classList.add('bg-surface-container-highest', 'border-outline-variant');
+          thumb.classList.remove('bg-on-primary', 'translate-x-5');
+          thumb.classList.add('bg-on-surface-variant', 'translate-x-0');
+        }
+      }
+
+      toggles.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isOn = btn.getAttribute('aria-checked') === 'true';
+          setToggleState(btn, !isOn);
+        });
+      });
+
+      function setRatio(targetRatio) {
+        ratioPills.forEach((pill) => {
+          const active = pill.dataset.ratio === targetRatio;
+          pill.setAttribute('aria-pressed', String(active));
+          pill.classList.toggle('bg-primary', active);
+          pill.classList.toggle('text-on-primary', active);
+          pill.classList.toggle('text-on-surface-variant', !active);
+        });
+      }
+
+      ratioPills.forEach((pill) => {
+        pill.addEventListener('click', () => setRatio(pill.dataset.ratio));
+      });
+
+      resetBtn.addEventListener('click', () => {
+        setRatio('4:3');
+        toggles.forEach((btn) => {
+          setToggleState(btn, btn.dataset.default === 'true');
+        });
+        resetToast.classList.remove('opacity-0');
+        resetToast.classList.add('opacity-100');
+        setTimeout(() => {
+          resetToast.classList.remove('opacity-100');
+          resetToast.classList.add('opacity-0');
+        }, 1800);
+      });
+    })();
+  </script>
+
+
+</body></html>

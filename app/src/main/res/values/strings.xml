@@ -1,0 +1,82 @@
+<resources>
+    <string name="app_name">Optic Camera</string>
+
+    <!-- Viewfinder -->
+    <string name="cd_open_gallery">Open recent photo in gallery</string>
+    <string name="cd_camera_settings">Camera settings</string>
+    <string name="cd_flash_auto">Flash mode: Auto</string>
+    <string name="cd_flash_on">Flash mode: On</string>
+    <string name="cd_flash_off">Flash mode: Off</string>
+    <string name="cd_timer_off">Timer: Off</string>
+    <string name="cd_timer_3s">Timer: 3 seconds</string>
+    <string name="cd_timer_10s">Timer: 10 seconds</string>
+    <string name="cd_toggle_grid">Toggle framing grid</string>
+    <string name="cd_take_photo">Take photo</string>
+    <string name="cd_flip_camera">Switch front or rear camera</string>
+    <string name="cd_cancel_timer">Cancel countdown timer</string>
+    <string name="timer_3s_label">3s</string>
+    <string name="timer_10s_label">10s</string>
+    <string name="zoom_06x">0.6x</string>
+    <string name="zoom_1x">1x</string>
+    <string name="zoom_2x">2x</string>
+    <string name="camera_permission_title">Camera access needed</string>
+    <string name="camera_permission_body">Grant camera permission to preview the live viewfinder and capture photos.</string>
+    <string name="camera_permission_grant">Enable Camera</string>
+    <string name="camera_permission_settings">Open App Settings</string>
+    <string name="camera_unavailable_title">Camera unavailable</string>
+    <string name="camera_unavailable_body">No active camera hardware was detected on this device. You can still browse your photo gallery and adjust settings.</string>
+    <string name="capture_saved_msg">Photo saved to DCIM/Optic</string>
+    <string name="capture_failed_msg">Could not capture photo</string>
+
+    <!-- Photo Gallery & Detail -->
+    <string name="gallery_title">Photos</string>
+    <string name="gallery_items_count">%d items</string>
+    <string name="gallery_empty_title">No photos yet</string>
+    <string name="gallery_empty_body">Photos you capture will appear here in a clean 4-column grid.</string>
+    <string name="cd_back_to_camera">Back to camera</string>
+    <string name="cd_close_detail">Close photo detail</string>
+    <string name="cd_share_photo">Share photo</string>
+    <string name="cd_photo_info">Photo details</string>
+    <string name="cd_delete_photo">Delete photo</string>
+    <string name="action_share">Share</string>
+    <string name="action_info">Info</string>
+    <string name="action_delete">Delete</string>
+    <string name="detail_info_title">Photo Info</string>
+    <string name="detail_info_captured">Captured</string>
+    <string name="detail_info_exposure">Camera Specs</string>
+    <string name="detail_info_storage">Storage</string>
+    <string name="detail_info_description">Description</string>
+    <string name="detail_storage_local">Internal Storage · DCIM/Optic</string>
+    <string name="detail_storage_cloud">Optic Sample Roll</string>
+    <string name="delete_confirm_title">Delete photo?</string>
+    <string name="delete_confirm_body">This removes the photo from your Optic Camera roll.</string>
+    <string name="delete_confirm_action">Delete</string>
+    <string name="cancel_action">Cancel</string>
+    <string name="share_chooser_title">Share photo via</string>
+
+    <!-- Camera Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_capture">CAPTURE</string>
+    <string name="settings_section_storage">FEEDBACK &amp; STORAGE</string>
+    <string name="settings_section_system">SYSTEM</string>
+    <string name="setting_aspect_ratio">Aspect ratio</string>
+    <string name="setting_aspect_ratio_sub">JPEG sensor frame</string>
+    <string name="ratio_4_3">4:3</string>
+    <string name="ratio_16_9">16:9</string>
+    <string name="ratio_1_1">1:1</string>
+    <string name="setting_grid_lines">Grid lines</string>
+    <string name="setting_grid_lines_sub">3×3 rule-of-thirds overlay</string>
+    <string name="setting_mirror_front">Mirror front photo</string>
+    <string name="setting_mirror_front_sub">Save selfie as previewed</string>
+    <string name="setting_shutter_sound">Shutter sound</string>
+    <string name="setting_shutter_sound_sub">Acoustic click on capture</string>
+    <string name="setting_save_location">Save location</string>
+    <string name="setting_save_location_sub">Embed GPS coordinates in EXIF</string>
+    <string name="setting_save_folder">Save folder</string>
+    <string name="setting_save_folder_sub">Internal shared storage</string>
+    <string name="setting_save_folder_path">DCIM/Optic</string>
+    <string name="setting_reset_defaults">Reset to defaults</string>
+    <string name="settings_reset_toast">Settings restored to defaults</string>
+    <string name="settings_app_version">v1.0.0</string>
+    <string name="location_permission_denied">Location permission denied; EXIF GPS disabled</string>
+</resources>

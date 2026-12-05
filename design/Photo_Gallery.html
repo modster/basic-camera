@@ -1,0 +1,401 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Optic Camera — Photo Gallery</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="001308b5f701926b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#ACC7FF',
+        'on-primary': '#002F67',
+        'primary-container': '#4E8FF8',
+        'on-primary-container': '#002657',
+        'secondary': '#B2C7F5',
+        'on-secondary': '#1A3056',
+        'secondary-container': '#344970',
+        'on-secondary-container': '#D7E2FF',
+        'tertiary': '#FFB875',
+        'on-tertiary': '#4B2800',
+        'tertiary-container': '#D47B03',
+        'on-tertiary-container': '#2D2A28',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'background': '#11131A',
+        'on-background': '#E1E2EB',
+        'surface': '#11131A',
+        'surface-container-lowest': '#0B0E14',
+        'surface-container-low': '#191C22',
+        'surface-container': '#1D2026',
+        'surface-container-high': '#272A31',
+        'surface-container-highest': '#32353C',
+        'on-surface': '#E1E2EB',
+        'on-surface-variant': '#C2C6D5',
+        'outline': '#8C909E',
+        'outline-variant': '#424753',
+        'scrim': '#000000',
+        'shutter-accent': '#F28B82',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'shutter-press': '100ms',
+        'reticle-focus': '180ms',
+      },
+      transitionDelay: {
+        'shutter-press': '0ms',
+        'reticle-focus': '0ms',
+      },
+      transitionTimingFunction: {
+        'shutter-press': 'ease-out',
+        'reticle-focus': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <main class="min-h-screen w-full bg-surface text-on-surface flex flex-col">
+
+    <!-- Minimal Top Header -->
+    <header class="sticky top-0 z-20 flex items-center justify-between bg-surface/95 border-b border-outline-variant/40 px-page-margin py-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../camera-viewfinder/CameraViewfinder.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to camera" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest/75 text-on-surface border border-outline-variant/60 transition-transform duration-shutter-press ease-shutter-press hover:bg-surface-container-high active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-title-md">arrow_back</span>
+        </a>
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">
+          Photos
+        </h1>
+      </div>
+
+      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">
+        24 items
+      </span>
+    </header>
+
+    <!-- 4-Column Edge-to-Edge Thumbnail Grid (0 padding, 0 margin, 0 gap) -->
+    <section aria-label="Photo gallery grid" class="w-full p-0 m-0">
+      <div id="gallery-grid" class="grid grid-cols-4 gap-0 p-0 m-0 w-full">
+        <!-- Thumbnails injected from declarative list below -->
+      </div>
+    </section>
+
+    <!-- Full-Bleed Animated Detail View Overlay -->
+    <div id="detail-overlay" role="dialog" aria-modal="true" aria-label="Photo detail view" class="hidden fixed inset-0 z-50 bg-scrim/0 transition-colors duration-reticle-focus ease-reticle-focus overflow-hidden">
+      <!-- Full-Bleed Photo Container -->
+      <div id="detail-stage" class="relative w-full h-full flex items-center justify-center overflow-hidden">
+        <img id="detail-image" src alt class="w-full h-full object-cover origin-top-left will-change-transform">
+      </div>
+
+      <!-- Translucent Top Scrim & Bar -->
+      <div id="detail-top-bar" class="absolute inset-x-0 top-0 z-10 flex items-center justify-between bg-gradient-to-b from-scrim/80 to-transparent px-page-margin pt-gutter-md pb-gutter-lg transition-opacity duration-reticle-focus ease-reticle-focus">
+        <button id="detail-close" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close photo detail" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest/75 text-on-surface border border-outline-variant/60 transition-transform duration-shutter-press ease-shutter-press active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-title-md">arrow_back</span>
+        </button>
+
+        <div class="flex flex-col items-end">
+          <span id="detail-timestamp" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">
+            Today, 18:42
+          </span>
+          <span id="detail-meta" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">
+            12 MP · f/1.8 · 1/60s
+          </span>
+        </div>
+      </div>
+
+      <!-- Translucent Bottom Scrim & Actions -->
+      <div id="detail-bottom-bar" class="absolute inset-x-0 bottom-0 z-10 flex items-center justify-around bg-gradient-to-t from-scrim/85 to-transparent px-page-margin pt-gutter-lg pb-gutter-xl transition-opacity duration-reticle-focus ease-reticle-focus">
+        <button type="button" aria-label="Share photo" class="inline-flex flex-col items-center gap-gutter-xs text-on-surface transition-opacity duration-shutter-press ease-shutter-press hover:opacity-80 active:scale-95">
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest/75 border border-outline-variant/60">
+            <span class="material-symbols-outlined text-title-md">share</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Share</span>
+        </button>
+
+        <button type="button" aria-label="Photo details" class="inline-flex flex-col items-center gap-gutter-xs text-on-surface transition-opacity duration-shutter-press ease-shutter-press hover:opacity-80 active:scale-95">
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest/75 border border-outline-variant/60">
+            <span class="material-symbols-outlined text-title-md">info</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Info</span>
+        </button>
+
+        <button type="button" aria-label="Delete photo" class="inline-flex flex-col items-center gap-gutter-xs text-error transition-opacity duration-shutter-press ease-shutter-press hover:opacity-80 active:scale-95">
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest/75 border border-outline-variant/60">
+            <span class="material-symbols-outlined text-title-md">delete</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-error">Delete</span>
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <script data-stitch-original-script="b7008d2e8aebc128===../../images/gallery_thumb_city.jpg|||fe6d6518cc48a4ab===../../images/viewfinder_street_dusk.jpg|||bfba74639caf47c6===../../images/photo_rainy_crosswalk.jpg|||d54952e839c13f10===../../images/photo_neon_diner.jpg|||d54952e839c13f10===../../images/photo_neon_diner.jpg|||dcef32385ebc99d2===../../images/photo_bicycle_wall.jpg|||50e9f6fbe1e2699e===../../images/photo_concrete_stairs.jpg|||1eebe3af7ff89c3f===../../images/photo_coffee_table.jpg|||c993d7d0c0f9d17a===../../images/photo_subway_platform.jpg|||af56a5fec4556981===../../images/photo_greenhouse_ferns.jpg|||bfba74639caf47c6===../../images/photo_rainy_crosswalk.jpg|||b7008d2e8aebc128===../../images/gallery_thumb_city.jpg|||50e9f6fbe1e2699e===../../images/photo_concrete_stairs.jpg|||dcef32385ebc99d2===../../images/photo_bicycle_wall.jpg|||d54952e839c13f10===../../images/photo_neon_diner.jpg|||1eebe3af7ff89c3f===../../images/photo_coffee_table.jpg|||c993d7d0c0f9d17a===../../images/photo_subway_platform.jpg|||fe6d6518cc48a4ab===../../images/viewfinder_street_dusk.jpg|||af56a5fec4556981===../../images/photo_greenhouse_ferns.jpg|||fe6d6518cc48a4ab===../../images/viewfinder_street_dusk.jpg|||b7008d2e8aebc128===../../images/gallery_thumb_city.jpg|||bfba74639caf47c6===../../images/photo_rainy_crosswalk.jpg|||dcef32385ebc99d2===../../images/photo_bicycle_wall.jpg|||1eebe3af7ff89c3f===../../images/photo_coffee_table.jpg">
+    (function () {
+      const photos = [
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrC1jwYaFA8bP9updQcdvSDqIGZ10I7EHL-g_zaEze4IVt_SKxyoX6GcLoe0Kq3Lp9xWhWyIJ4MrEEznFPIGbjLr7adLcLH3YxdnsvmlmI0frzKfzzDmYu_peq0fdIj-_aqENkSzpaC-2IXBiwaAWUKgT5vCwM4gA0rS4EwicmpSaaFoHJatnWWK_0IQA9RKDGoIrg9nLb_A0FP--3TzHqV7vadluCvpSg98NFIfS7e-i9VJz-I_DyOPBBSZYQ', alt: 'Illuminated apartment windows at dusk', time: 'Today, 18:42', meta: '12 MP · f/1.8 · 1/60s' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrB_6ErjrsVEZs3_xaCK4g1WpDybbfJyWA0wFBYjhqC9hO5BB65Vbw8J9GyU0k419EstCUc_I40oJ9maeRWLGK4XT3fvAal1JRfvXng8KJeL8ZoasH-p4DO8t6K8NzDaxClZ78Im5WivD3FeVMqx1b2v1pERAl5Ua0wmhObPQXjRyWUu8ud7EAXnwMN7RtN6SEY1YKCo4-iRBzw_XMHvxb4B_-ciymANEML1sDy2hbyEnvaz7wHe9cObkoFdpCd2c8Y', alt: 'Quiet urban street at dusk', time: 'Today, 18:39', meta: '12 MP · f/1.8 · 1/50s' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCKBKZIIa4iCcJiYxYZr__DhA9Ibys6MVmKX-iYmn_PhzX-X8oY4sGKGsUybRTxnoE9DGcYEm3Et5h-fNWWn3CrH_jFnF5zJ9-j-6oWVpI-K_u0iYiWrYVOyZp0rXvXsplG3kZLEZ_biAfx1yGke-mCUVmN4vnrkVqK_dBlVJOOBx8wM5Lqe4P1s-j4L6yf88fHMwB7Mi6b126xveDgS0QdpL6fpIMhFuz2BUJ7bAcpxgit-zt7TRwIesiRxoocVQ', alt: 'Wet crosswalk reflecting streetlights', time: 'Today, 18:14', meta: '12 MP · f/1.8 · 1/40s' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCaHR0WBk9HVT31Q6UE_q_I4w1_-o82iL7FqFzvaqcAuy5Y2Z9EhFdNzGY0JK6bdU1Fu6AnCd9Udvw7FCJB2jHWMZw1kCIZ8VqJVat9u9vft8F2u2Nhk5MBTNujp2hEXqx8oK-bVDHMeGmepbwxeDux039cxoZZ0hsLBzHNnBPN8wplxz9dJmyG4Yk2kVb53uGfuxBKBSnRdbtUZErxfS4BuR9BxJPnoFT5QnZF_dAr5y4O4bolggwRYws', alt: 'Corner diner glowing at night', time: 'Today, 17:58', meta: '12 MP · f/1.8 · 1/60s' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCaHR0WBk9HVT31Q6UE_q_I4w1_-o82iL7FqFzvaqcAuy5Y2Z9EhFdNzGY0JK6bdU1Fu6AnCd9Udvw7FCJB2jHWMZw1kCIZ8VqJVat9u9vft8F2u2Nhk5MBTNujp2hEXqx8oK-bVDHMeGmepbwxeDux039cxoZZ0hsLBzHNnBPN8wplxz9dJmyG4Yk2kVb53uGfuxBKBSnRdbtUZErxfS4BuR9BxJPnoFT5QnZF_dAr5y4O4bolggwRYws', alt: 'Corner diner glowing at night', time: 'Today, 17:31', meta: '12 MP · f/2.0 · 1/125s' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrAhEGU6e2uB4L9GNef3D3EF1BHWnvYI2MUijul6Rqy53tOgZ933Jojfe4rHd9B2W_LTlu_MhkWmeG8vBwjCNgTHMIuodIxXv1WYOL2y6uP7MrikTcD4WDjENgHMDayFQ2HiLa7x-yJMzdE9kEnjQn2qYblm9IfZp9ge6eoKagvJXDBJAfmMvxh7d8s84I1JGtlO1ORwtk_-OoFJRpnGiW49Z6xC0gSphxUSSaaUfifSScORebQLDdSiwsmuQw', alt: 'Commuter bicycle against brick wall', time: 'Today, 16:45', meta: '12 MP · f/1.8 · 1/250s' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCpO6z79ps0P9KSkPslMJePEZI3KrJ5SjcQh9veTuMx13md3hMsh_w8ggUZJvvIQMKN3Al0dHit2luZdbrbQNdEjiMXVK1nIJHxRa4j3z0C55X2fFnVqMI5U4fGOXVhYiLgLq-mYA-ZWXfQV_IKo0omfyY6_svXe8ruknBEZU05Z02EML2aUrcZheYKN6FXroz94R5nxAj_v2E5JpUIKa2uuAviOvu16EIiJTNY7__YmeHqjusMt7ksPQKw1UInJg', alt: 'Concrete stairs with diagonal shadows', time: 'Today, 15:20', meta: '12 MP · f/1.8 · 1/500s' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrAPobLE_Q9yefe1d705WttPmMwhSzuiGgteUmom3dKkWdpM1PXP8wqsd24aA1kyTpBPKBkk0L194B-Lu0KMr0aCKCQL_sBBwtxVcbfhKicHrRWWS5ZDsqQv2KHEPBYvzUGeFl-V98sbGUnameYAidMNlznQF7D3tSNPe9f-NTyOQOXdIRiA3rOb-E63w0h1tZ5CiJWl204U5O60L3cExgy3Sz_Pg4HJ3SQRIPT0iM1QK8slHlqkKIgpv9ILAA', alt: 'Pour-over coffee and notebook on wooden table', time: 'Today, 09:12', meta: '12 MP · f/1.8 · 1/120s' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrANpmxRDoiuHTjrPgqTFigUnCoaah9tVnxOs57UICGvs7vYdSxW21goG-lOJGDztD2rNpDGAMHuVP8Qh8BtVy7OIz01-Q5OS1C7GAG3oNX7y-RL2WD1zbzM1tblipvtpydmE_shJLrsd559bNMaddj-jYqOAEpelaLfGSfAm7iNliS6pllg1pyMOIituLeA2xpVwnTMWxn6h0X5kZvWxoGxdky2tyC6MiK11W-jEG6SyKWOTsBu66qTuv-dr_DcsQ', alt: 'Tiled underground metro platform', time: 'Yesterday, 21:05', meta: '12 MP · f/1.8 · 1/60s' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrBYm397GvQ2QxdvkJbNDjeiTUd6hOaK9ZuJLHNZnatz80GDlk_xIT8YJzSiOSgc1mCMZuoKhi846PbiSF4UYmGUP_LGjA0tmAXzuF5BsXyynQFhX3KAQTOFFO24JoDomGZTF-VKhvpcD5cYnE00hfyWAY9eve1YlnwhKhAlOOtxNMkiWv1NaI8Q1IK_CQYL-GXKCiQiMBlz3rVOO40bp9oPJul1R1TxX2BRvcrp1NWfV_9hQQgqiKWqoQt-5Gpgtsk', alt: 'Lush green ferns inside glasshouse', time: 'Yesterday, 14:18', meta: '12 MP · f/1.8 · 1/100s' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCKBKZIIa4iCcJiYxYZr__DhA9Ibys6MVmKX-iYmn_PhzX-X8oY4sGKGsUybRTxnoE9DGcYEm3Et5h-fNWWn3CrH_jFnF5zJ9-j-6oWVpI-K_u0iYiWrYVOyZp0rXvXsplG3kZLEZ_biAfx1yGke-mCUVmN4vnrkVqK_dBlVJOOBx8wM5Lqe4P1s-j4L6yf88fHMwB7Mi6b126xveDgS0QdpL6fpIMhFuz2BUJ7bAcpxgit-zt7TRwIesiRxoocVQ', alt: 'Evening street reflections', time: 'Yesterday, 19:40', meta: '12 MP · f/1.8 · 1/50s' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrC1jwYaFA8bP9updQcdvSDqIGZ10I7EHL-g_zaEze4IVt_SKxyoX6GcLoe0Kq3Lp9xWhWyIJ4MrEEznFPIGbjLr7adLcLH3YxdnsvmlmI0frzKfzzDmYu_peq0fdIj-_aqENkSzpaC-2IXBiwaAWUKgT5vCwM4gA0rS4EwicmpSaaFoHJatnWWK_0IQA9RKDGoIrg9nLb_A0FP--3TzHqV7vadluCvpSg98NFIfS7e-i9VJz-I_DyOPBBSZYQ', alt: 'City apartments at twilight', time: 'Yesterday, 18:55', meta: '12 MP · f/1.8 · 1/60s' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCpO6z79ps0P9KSkPslMJePEZI3KrJ5SjcQh9veTuMx13md3hMsh_w8ggUZJvvIQMKN3Al0dHit2luZdbrbQNdEjiMXVK1nIJHxRa4j3z0C55X2fFnVqMI5U4fGOXVhYiLgLq-mYA-ZWXfQV_IKo0omfyY6_svXe8ruknBEZU05Z02EML2aUrcZheYKN6FXroz94R5nxAj_v2E5JpUIKa2uuAviOvu16EIiJTNY7__YmeHqjusMt7ksPQKw1UInJg', alt: 'Architectural concrete steps', time: 'Dec 3, 15:02', meta: '12 MP · f/1.8 · 1/400s' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrAhEGU6e2uB4L9GNef3D3EF1BHWnvYI2MUijul6Rqy53tOgZ933Jojfe4rHd9B2W_LTlu_MhkWmeG8vBwjCNgTHMIuodIxXv1WYOL2y6uP7MrikTcD4WDjENgHMDayFQ2HiLa7x-yJMzdE9kEnjQn2qYblm9IfZp9ge6eoKagvJXDBJAfmMvxh7d8s84I1JGtlO1ORwtk_-OoFJRpnGiW49Z6xC0gSphxUSSaaUfifSScORebQLDdSiwsmuQw', alt: 'Bicycle parked in afternoon sun', time: 'Dec 3, 16:10', meta: '12 MP · f/1.8 · 1/320s' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCaHR0WBk9HVT31Q6UE_q_I4w1_-o82iL7FqFzvaqcAuy5Y2Z9EhFdNzGY0JK6bdU1Fu6AnCd9Udvw7FCJB2jHWMZw1kCIZ8VqJVat9u9vft8F2u2Nhk5MBTNujp2hEXqx8oK-bVDHMeGmepbwxeDux039cxoZZ0hsLBzHNnBPN8wplxz9dJmyG4Yk2kVb53uGfuxBKBSnRdbtUZErxfS4BuR9BxJPnoFT5QnZF_dAr5y4O4bolggwRYws', alt: 'Warm diner window at night', time: 'Dec 2, 22:14', meta: '12 MP · f/1.8 · 1/40s' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrAPobLE_Q9yefe1d705WttPmMwhSzuiGgteUmom3dKkWdpM1PXP8wqsd24aA1kyTpBPKBkk0L194B-Lu0KMr0aCKCQL_sBBwtxVcbfhKicHrRWWS5ZDsqQv2KHEPBYvzUGeFl-V98sbGUnameYAidMNlznQF7D3tSNPe9f-NTyOQOXdIRiA3rOb-E63w0h1tZ5CiJWl204U5O60L3cExgy3Sz_Pg4HJ3SQRIPT0iM1QK8slHlqkKIgpv9ILAA', alt: 'Morning espresso setup', time: 'Dec 2, 08:45', meta: '12 MP · f/1.8 · 1/120s' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrANpmxRDoiuHTjrPgqTFigUnCoaah9tVnxOs57UICGvs7vYdSxW21goG-lOJGDztD2rNpDGAMHuVP8Qh8BtVy7OIz01-Q5OS1C7GAG3oNX7y-RL2WD1zbzM1tblipvtpydmE_shJLrsd559bNMaddj-jYqOAEpelaLfGSfAm7iNliS6pllg1pyMOIituLeA2xpVwnTMWxn6h0X5kZvWxoGxdky2tyC6MiK11W-jEG6SyKWOTsBu66qTuv-dr_DcsQ', alt: 'Subway station perspective', time: 'Dec 1, 20:30', meta: '12 MP · f/1.8 · 1/60s' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrB_6ErjrsVEZs3_xaCK4g1WpDybbfJyWA0wFBYjhqC9hO5BB65Vbw8J9GyU0k419EstCUc_I40oJ9maeRWLGK4XT3fvAal1JRfvXng8KJeL8ZoasH-p4DO8t6K8NzDaxClZ78Im5WivD3FeVMqx1b2v1pERAl5Ua0wmhObPQXjRyWUu8ud7EAXnwMN7RtN6SEY1YKCo4-iRBzw_XMHvxb4B_-ciymANEML1sDy2hbyEnvaz7wHe9cObkoFdpCd2c8Y', alt: 'Dusk street lighting', time: 'Dec 1, 17:22', meta: '12 MP · f/2.0 · 1/160s' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrBYm397GvQ2QxdvkJbNDjeiTUd6hOaK9ZuJLHNZnatz80GDlk_xIT8YJzSiOSgc1mCMZuoKhi846PbiSF4UYmGUP_LGjA0tmAXzuF5BsXyynQFhX3KAQTOFFO24JoDomGZTF-VKhvpcD5cYnE00hfyWAY9eve1YlnwhKhAlOOtxNMkiWv1NaI8Q1IK_CQYL-GXKCiQiMBlz3rVOO40bp9oPJul1R1TxX2BRvcrp1NWfV_9hQQgqiKWqoQt-5Gpgtsk', alt: 'Botanical conservatory foliage', time: 'Nov 30, 13:15', meta: '12 MP · f/1.8 · 1/90s' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrB_6ErjrsVEZs3_xaCK4g1WpDybbfJyWA0wFBYjhqC9hO5BB65Vbw8J9GyU0k419EstCUc_I40oJ9maeRWLGK4XT3fvAal1JRfvXng8KJeL8ZoasH-p4DO8t6K8NzDaxClZ78Im5WivD3FeVMqx1b2v1pERAl5Ua0wmhObPQXjRyWUu8ud7EAXnwMN7RtN6SEY1YKCo4-iRBzw_XMHvxb4B_-ciymANEML1sDy2hbyEnvaz7wHe9cObkoFdpCd2c8Y', alt: 'Dusk avenue looking west', time: 'Nov 30, 17:48', meta: '12 MP · f/1.8 · 1/50s' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrC1jwYaFA8bP9updQcdvSDqIGZ10I7EHL-g_zaEze4IVt_SKxyoX6GcLoe0Kq3Lp9xWhWyIJ4MrEEznFPIGbjLr7adLcLH3YxdnsvmlmI0frzKfzzDmYu_peq0fdIj-_aqENkSzpaC-2IXBiwaAWUKgT5vCwM4gA0rS4EwicmpSaaFoHJatnWWK_0IQA9RKDGoIrg9nLb_A0FP--3TzHqV7vadluCvpSg98NFIfS7e-i9VJz-I_DyOPBBSZYQ', alt: 'Twilight facade lights', time: 'Nov 29, 18:10', meta: '12 MP · f/1.8 · 1/60s' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCKBKZIIa4iCcJiYxYZr__DhA9Ibys6MVmKX-iYmn_PhzX-X8oY4sGKGsUybRTxnoE9DGcYEm3Et5h-fNWWn3CrH_jFnF5zJ9-j-6oWVpI-K_u0iYiWrYVOyZp0rXvXsplG3kZLEZ_biAfx1yGke-mCUVmN4vnrkVqK_dBlVJOOBx8wM5Lqe4P1s-j4L6yf88fHMwB7Mi6b126xveDgS0QdpL6fpIMhFuz2BUJ7bAcpxgit-zt7TRwIesiRxoocVQ', alt: 'Rain-slicked city intersection', time: 'Nov 29, 19:04', meta: '12 MP · f/1.8 · 1/45s' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrAhEGU6e2uB4L9GNef3D3EF1BHWnvYI2MUijul6Rqy53tOgZ933Jojfe4rHd9B2W_LTlu_MhkWmeG8vBwjCNgTHMIuodIxXv1WYOL2y6uP7MrikTcD4WDjENgHMDayFQ2HiLa7x-yJMzdE9kEnjQn2qYblm9IfZp9ge6eoKagvJXDBJAfmMvxh7d8s84I1JGtlO1ORwtk_-OoFJRpnGiW49Z6xC0gSphxUSSaaUfifSScORebQLDdSiwsmuQw', alt: 'Matte black frame in golden hour', time: 'Nov 28, 16:33', meta: '12 MP · f/1.8 · 1/250s' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrAPobLE_Q9yefe1d705WttPmMwhSzuiGgteUmom3dKkWdpM1PXP8wqsd24aA1kyTpBPKBkk0L194B-Lu0KMr0aCKCQL_sBBwtxVcbfhKicHrRWWS5ZDsqQv2KHEPBYvzUGeFl-V98sbGUnameYAidMNlznQF7D3tSNPe9f-NTyOQOXdIRiA3rOb-E63w0h1tZ5CiJWl204U5O60L3cExgy3Sz_Pg4HJ3SQRIPT0iM1QK8slHlqkKIgpv9ILAA', alt: 'Cafe window light and notes', time: 'Nov 28, 10:05', meta: '12 MP · f/1.8 · 1/100s' }
+      ];
+
+      const grid = document.getElementById('gallery-grid');
+      const overlay = document.getElementById('detail-overlay');
+      const detailImage = document.getElementById('detail-image');
+      const detailClose = document.getElementById('detail-close');
+      const detailTopBar = document.getElementById('detail-top-bar');
+      const detailBottomBar = document.getElementById('detail-bottom-bar');
+      const detailTimestamp = document.getElementById('detail-timestamp');
+      const detailMeta = document.getElementById('detail-meta');
+
+      let activeThumb = null;
+      let activeIndex = -1;
+      let chromeVisible = true;
+
+      photos.forEach((photo, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('aria-label', `Open photo ${idx + 1}: ${photo.alt}`);
+        btn.className = 'relative aspect-square w-full p-0 m-0 overflow-hidden bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary';
+
+        const img = document.createElement('img');
+        img.src = photo.src;
+        img.alt = photo.alt;
+        img.loading = 'lazy';
+        img.className = 'w-full h-full object-cover transition-transform duration-shutter-press ease-shutter-press active:scale-95';
+
+        btn.appendChild(img);
+        btn.addEventListener('click', () => openDetail(btn, idx));
+        grid.appendChild(btn);
+      });
+
+      function showPhotoAt(idx) {
+        activeIndex = idx;
+        activeThumb = grid.children[idx] || null;
+        const photo = photos[idx];
+        detailImage.src = photo.src;
+        detailImage.alt = photo.alt;
+        detailTimestamp.textContent = photo.time;
+        detailMeta.textContent = photo.meta;
+      }
+
+      function openDetail(thumbBtn, idx) {
+        activeIndex = idx;
+        activeThumb = thumbBtn;
+        const rect = thumbBtn.getBoundingClientRect();
+        const photo = photos[idx];
+
+        detailImage.src = photo.src;
+        detailImage.alt = photo.alt;
+        detailTimestamp.textContent = photo.time;
+        detailMeta.textContent = photo.meta;
+
+        chromeVisible = true;
+        detailTopBar.classList.remove('opacity-0');
+        detailBottomBar.classList.remove('opacity-0');
+
+        overlay.classList.remove('hidden');
+        overlay.classList.remove('bg-scrim');
+        overlay.classList.add('bg-scrim/0');
+
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const scaleX = rect.width / vw;
+        const scaleY = rect.height / vh;
+
+        detailImage.style.transition = 'none';
+        detailImage.style.transform = `translate(${rect.left}px, ${rect.top}px) scale(${scaleX}, ${scaleY})`;
+
+        void detailImage.offsetWidth;
+
+        overlay.classList.remove('bg-scrim/0');
+        overlay.classList.add('bg-scrim');
+        detailImage.style.transition = 'transform 240ms cubic-bezier(0.2, 0, 0, 1)';
+        detailImage.style.transform = 'translate(0px, 0px) scale(1, 1)';
+      }
+
+      function closeDetail() {
+        if (!activeThumb) {
+          overlay.classList.add('hidden');
+          return;
+        }
+        const rect = activeThumb.getBoundingClientRect();
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const scaleX = rect.width / vw;
+        const scaleY = rect.height / vh;
+
+        overlay.classList.remove('bg-scrim');
+        overlay.classList.add('bg-scrim/0');
+        detailTopBar.classList.add('opacity-0');
+        detailBottomBar.classList.add('opacity-0');
+
+        detailImage.style.transition = 'transform 200ms cubic-bezier(0.3, 0, 1, 1)';
+        detailImage.style.transform = `translate(${rect.left}px, ${rect.top}px) scale(${scaleX}, ${scaleY})`;
+
+        const onEnd = () => {
+          detailImage.removeEventListener('transitionend', onEnd);
+          overlay.classList.add('hidden');
+          activeThumb = null;
+          activeIndex = -1;
+        };
+        detailImage.addEventListener('transitionend', onEnd);
+      }
+
+      function navigatePhoto(delta) {
+        const nextIdx = activeIndex + delta;
+        if (nextIdx < 0 || nextIdx >= photos.length) {
+          detailImage.style.transition = 'transform 180ms cubic-bezier(0.2, 0, 0, 1)';
+          detailImage.style.transform = 'translate(0px, 0px) scale(1, 1)';
+          return;
+        }
+        const vw = window.innerWidth;
+        const outX = delta > 0 ? -vw : vw;
+        detailImage.style.transition = 'transform 140ms ease-in, opacity 140ms ease-in';
+        detailImage.style.transform = `translate(${outX}px, 0px) scale(1, 1)`;
+        detailImage.style.opacity = '0.35';
+
+        setTimeout(() => {
+          showPhotoAt(nextIdx);
+          detailImage.style.transition = 'none';
+          detailImage.style.transform = `translate(${-outX * 0.35}px, 0px) scale(1, 1)`;
+          detailImage.style.opacity = '0.35';
+          void detailImage.offsetWidth;
+          detailImage.style.transition = 'transform 200ms cubic-bezier(0.2, 0, 0, 1), opacity 200ms ease-out';
+          detailImage.style.transform = 'translate(0px, 0px) scale(1, 1)';
+          detailImage.style.opacity = '1';
+        }, 140);
+      }
+
+      let dragStartX = 0;
+      let dragDeltaX = 0;
+      let isDragging = false;
+      let suppressTap = false;
+
+      detailImage.addEventListener('pointerdown', (e) => {
+        if (overlay.classList.contains('hidden')) return;
+        isDragging = true;
+        suppressTap = false;
+        dragStartX = e.clientX;
+        dragDeltaX = 0;
+        detailImage.style.transition = 'none';
+        detailImage.setPointerCapture(e.pointerId);
+      });
+
+      detailImage.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        dragDeltaX = e.clientX - dragStartX;
+        if (Math.abs(dragDeltaX) > 8) {
+          suppressTap = true;
+        }
+        const resistance = (activeIndex === 0 && dragDeltaX > 0) || (activeIndex === photos.length - 1 && dragDeltaX < 0) ? 0.3 : 1;
+        detailImage.style.transform = `translate(${dragDeltaX * resistance}px, 0px) scale(1, 1)`;
+      });
+
+      function endDrag() {
+        if (!isDragging) return;
+        isDragging = false;
+        if (Math.abs(dragDeltaX) > 56) {
+          navigatePhoto(dragDeltaX < 0 ? 1 : -1);
+        } else {
+          detailImage.style.transition = 'transform 180ms cubic-bezier(0.2, 0, 0, 1)';
+          detailImage.style.transform = 'translate(0px, 0px) scale(1, 1)';
+        }
+      }
+
+      detailImage.addEventListener('pointerup', endDrag);
+      detailImage.addEventListener('pointercancel', endDrag);
+
+      detailImage.addEventListener('click', () => {
+        if (suppressTap) {
+          suppressTap = false;
+          return;
+        }
+        chromeVisible = !chromeVisible;
+        detailTopBar.classList.toggle('opacity-0', !chromeVisible);
+        detailBottomBar.classList.toggle('opacity-0', !chromeVisible);
+      });
+
+      detailClose.addEventListener('click', closeDetail);
+      document.addEventListener('keydown', (e) => {
+        if (overlay.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeDetail();
+        if (e.key === 'ArrowRight') navigatePhoto(1);
+        if (e.key === 'ArrowLeft') navigatePhoto(-1);
+      });
+    })();
+  </script>
+
+
+</body></html>
