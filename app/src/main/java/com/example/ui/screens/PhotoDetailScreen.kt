@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import android.content.Intent
+import android.util.Log
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -31,10 +32,11 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -217,7 +219,12 @@ fun PhotoDetailScreen(
     }
 
     if (showInfoSheet) {
-        val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+        // Intentionally equals skipPartiallyExpanded = true: excluding the partially
+        // expanded state means the sheet always settles fully expanded.
+        val sheetState = rememberBottomSheetState(
+            initialValue = SheetValue.Hidden,
+            enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
+        )
         ModalBottomSheet(
             onDismissRequest = { showInfoSheet = false },
             sheetState = sheetState,
@@ -392,5 +399,5 @@ private fun sharePhoto(
             }
         }
         context.startActivity(Intent.createChooser(intent, chooserTitle))
-    }
+    }.onFailure { Log.w("OpticCamera", "Failed to share photo ${photo.id}", it) }
 }

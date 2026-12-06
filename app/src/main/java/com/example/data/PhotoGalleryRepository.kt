@@ -8,6 +8,7 @@ import android.media.ExifInterface
 import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
+import android.util.Log
 import com.example.model.AspectRatioOption
 import com.example.model.GalleryPhoto
 import java.io.File
@@ -69,6 +70,7 @@ class PhotoGalleryRepository(
     suspend fun deletePhoto(photo: GalleryPhoto) = withContext(Dispatchers.IO) {
         if (photo.isLocal && photo.localFilePath != null) {
             runCatching { File(photo.localFilePath).delete() }
+                .onFailure { Log.w("OpticCamera", "Failed to delete ${photo.localFilePath}", it) }
             localPhotosFlow.value = localPhotosFlow.value.filterNot { it.id == photo.id }
         } else {
             settingsRepository.markSamplePhotoDeleted(photo.id)
@@ -89,7 +91,7 @@ class PhotoGalleryRepository(
                 cropped.recycle()
             }
             original.recycle()
-        }
+        }.onFailure { Log.w("OpticCamera", "Failed to crop ${file.name} to square", it) }
     }
 
     private fun saveCopyToMediaStore(file: File) {
@@ -113,7 +115,7 @@ class PhotoGalleryRepository(
             values.clear()
             values.put(MediaStore.Images.Media.IS_PENDING, 0)
             resolver.update(uri, values, null, null)
-        }
+        }.onFailure { Log.w("OpticCamera", "Failed to publish ${file.name} to MediaStore", it) }
     }
 
     private fun buildLocalGalleryPhoto(file: File): GalleryPhoto {

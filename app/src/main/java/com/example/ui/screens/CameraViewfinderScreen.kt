@@ -297,6 +297,7 @@ fun CameraViewfinderScreen(
         if (capture != null && hasCameraPermission) {
             if (settings.shutterSound) {
                 runCatching { mediaActionSound?.play(MediaActionSound.SHUTTER_CLICK) }
+                    .onFailure { Log.w("OpticCamera", "Could not play shutter sound", it) }
             }
             val outputFile = viewModel.createCaptureOutputFile()
             val metadata = ImageCapture.Metadata().apply {
