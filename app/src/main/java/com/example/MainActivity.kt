@@ -20,12 +20,12 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.example.ui.PhotonCameraVM
+import com.example.ui.OpticCameraViewModel
 import com.example.ui.screens.CameraSettingsScreen
 import com.example.ui.screens.CameraViewfinderScreen
 import com.example.ui.screens.PhotoDetailScreen
 import com.example.ui.screens.PhotoGalleryScreen
-import com.example.ui.theme.PhotonCameraTheme
+import com.example.ui.theme.OpticCameraTheme
 
 private const val ROUTE_VIEWFINDER = "viewfinder"
 private const val ROUTE_GALLERY = "gallery"
@@ -40,7 +40,7 @@ class MainActivity : ComponentActivity() {
             navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
         )
         setContent {
-            PhotonCameraTheme {
+            OpticCameraTheme {
                 PhotonPhotoApp()
             }
         }
@@ -49,7 +49,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun PhotonPhotoApp(
-    viewModel: PhotonCameraVM = viewModel(),
+    viewModel: OpticCameraViewModel = viewModel(),
 ) {
     val navController = rememberNavController()
 
