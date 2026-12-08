@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+    <!-- Reticle ticks: sharp caps (scanning aesthetic) -->
+    <path d="M12 1.6V3.4M12 20.6v1.8M1.6 12h1.8M20.6 12h1.8" stroke="currentColor" stroke-width="1.5"
+        stroke-linecap="butt" />
+    <!-- Outer release ring -->
+    <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5" />
+    <!-- Phosphor core -->
+    <circle cx="12" cy="12" r="3" fill="currentColor" />
+</svg>

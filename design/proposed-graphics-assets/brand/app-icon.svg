@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+    <!-- Photon Photo app icon: the hex-aperture mark on the terminal-navy tile.
+         Rasterized to brand/photon.ico by build-app-icon.ps1 for the launcher shortcuts,
+         and the intended windows.iconFile once the desktop app is packaged.
+
+         fill="none" on the root is load-bearing, not decoration: the mark's rings are
+         stroke-only, and SVG's default fill is black. Without it the ghost ring paints a
+         black disc at opacity 0.55 over the whole mark, dimming everything under it. -->
+    <rect width="512" height="512" rx="115" fill="#0A0E27" />
+    <g transform="translate(256 256) scale(2.9) translate(-54 -54)">
+        <!-- Six iris blades, alternating phosphor tones. Ids are namespaced: this file is
+             inlined next to mark-hex-aperture.svg in the contact sheet, and duplicate ids
+             would make one mark's <use> resolve against the other's geometry. -->
+        <path id="appIconBladeA" d="M98 54 76 92.1 54 71l14.7-8.5Z" fill="#61DFCD" />
+        <use href="#appIconBladeA" transform="rotate(120 54 54)" />
+        <use href="#appIconBladeA" transform="rotate(240 54 54)" />
+        <path id="appIconBladeB" d="M98 54 76 92.1 54 71l14.7-8.5Z" fill="#39A794" transform="rotate(60 54 54)" />
+        <use href="#appIconBladeB" transform="rotate(120 54 54)" />
+        <use href="#appIconBladeB" transform="rotate(240 54 54)" />
+        <!-- Bounding ghost ring -->
+        <circle cx="54" cy="54" r="50" stroke="#61DFCD" stroke-width="1.5" opacity="0.55" />
+        <!-- Sensor core -->
+        <circle cx="54" cy="54" r="4.5" fill="#E8F0FF" />
+    </g>
+</svg>

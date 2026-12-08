@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+    <!-- Lens barrel -->
+    <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5" />
+    <!-- Six blades closing to a rotated hex iris -->
+    <path d="M20 12 15.46 14M16 18.93 12 16M8 18.93 8.54 14M4 12l4.54-2M8 5.07 12 8M16 5.07 15.46 10"
+        stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter" />
+</svg>

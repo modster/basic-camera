@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+    <!-- Bolt outline -->
+    <path d="M15 2.5 7 13.2h4L9 21.5l8-11.2h-4l2-7.8Z" stroke="currentColor" stroke-width="1.5"
+        stroke-linejoin="round" />
+    <!-- Kill switch slash -->
+    <path d="M4.5 3.5l15 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+</svg>

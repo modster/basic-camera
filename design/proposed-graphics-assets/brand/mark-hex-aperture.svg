@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" fill="none">
+    <!-- Six iris blades, alternating phosphor tones -->
+    <g>
+        <path id="bladeA" d="M98 54 76 92.1 54 71l14.7-8.5Z" fill="#61DFCD" />
+        <use href="#bladeA" transform="rotate(120 54 54)" />
+        <use href="#bladeA" transform="rotate(240 54 54)" />
+        <path id="bladeB" d="M98 54 76 92.1 54 71l14.7-8.5Z" fill="#39A794" transform="rotate(60 54 54)" />
+        <use href="#bladeB" transform="rotate(120 54 54)" />
+        <use href="#bladeB" transform="rotate(240 54 54)" />
+    </g>
+    <!-- Bounding ghost ring -->
+    <circle cx="54" cy="54" r="50" stroke="#61DFCD" stroke-width="1.5" opacity="0.55" />
+    <!-- Sensor core -->
+    <circle cx="54" cy="54" r="4.5" fill="#E8F0FF" />
+</svg>

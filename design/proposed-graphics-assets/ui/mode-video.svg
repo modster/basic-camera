@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+    <!-- Solid camcorder body + lens horn, play-glyph knocked out -->
+    <path fill-rule="evenodd" fill="currentColor"
+        d="M4.5 6.5A2.5 2.5 0 0 0 2 9v6a2.5 2.5 0 0 0 2.5 2.5h9A2.5 2.5 0 0 0 16 15V9a2.5 2.5 0 0 0-2.5-2.5h-9Zm12.3 3.7 4.7-3v9.6l-4.7-3V10.2ZM9 9.3v5.4L13.4 12 9 9.3Z" />
+</svg>

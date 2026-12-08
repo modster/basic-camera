@@ -1,0 +1,121 @@
+[
+  {
+    "id": "96e4aad0-f2a5-11f1-b722-57b4401946cd",
+    "body": "Change the name to \"Photon Camera\"",
+    "file": "metadata.json",
+    "line": 1,
+    "author": "greeffer"
+  },
+  {
+    "id": "fef7bbd0-f2a5-11f1-b722-57b4401946cd",
+    "body": "Change the Theme's name tp \"PhotonTheme\"\r\n",
+    "file": "app/src/main/AndroidManifest.xml",
+    "line": 25,
+    "author": "greeffer"
+  },
+  {
+    "id": "23580520-f2a6-11f1-b722-57b4401946cd",
+    "body": "change the app's name to \"Photon Photo\"",
+    "file": "app/src/main/AndroidManifest.xml",
+    "line": 24,
+    "author": "greeffer"
+  },
+  {
+    "id": "536818e0-f2a6-11f1-b722-57b4401946cd",
+    "body": "Change the Theme's name tp \"PhotonTheme\"",
+    "file": "app/src/main/res/values/themes.xml",
+    "line": 2,
+    "author": "greeffer"
+  },
+  {
+    "id": "65a9b630-f2a6-11f1-b722-57b4401946cd",
+    "body": "Change the App's name tp \"PhotonPhoto\"\r\n",
+    "file": "app/src/main/res/values/strings.xml",
+    "line": 1,
+    "author": "greeffer"
+  },
+  {
+    "id": "9f2a8460-f2a7-11f1-b722-57b4401946cd",
+    "body": "Change the Theme's name tp \"PhotonTheme\"\r\n",
+    "file": "app/src/main/AndroidManifest.xml",
+    "line": 17,
+    "author": "greeffer"
+  },
+  {
+    "id": "2355f760-f2a8-11f1-b722-57b4401946cd",
+    "body": "ApplicationId should be changed to \"app.photonphoto.camera\"",
+    "file": "app/src/main/AndroidManifest.xml",
+    "line": 35,
+    "author": "greeffer"
+  },
+  {
+    "id": "433af1c0-f2a8-11f1-b722-57b4401946cd",
+    "body": "Change the Theme's name to \"PhotonTheme\"",
+    "file": "app/src/main/AndroidManifest.xml",
+    "line": 20,
+    "author": "greeffer"
+  },
+  {
+    "id": "6ad4bb30-f2a8-11f1-b722-57b4401946cd",
+    "body": "namespace should be \"app.photonpho\"",
+    "file": "app/build.gradle.kts",
+    "line": 11,
+    "author": "greeffer"
+  },
+  {
+    "id": "7ebc6760-f2a8-11f1-b722-57b4401946cd",
+    "body": "change applicationId to \"photon.photo.camera\"",
+    "file": "app/build.gradle.kts",
+    "line": 19,
+    "author": "greeffer"
+  },
+  {
+    "id": "90b11d30-f2a8-11f1-b722-57b4401946cd",
+    "body": "keystore path for release?",
+    "file": "app/build.gradle.kts",
+    "line": 32,
+    "author": "greeffer"
+  },
+  {
+    "id": "baf10060-f2a8-11f1-b722-57b4401946cd",
+    "body": "change to 17?",
+    "file": "app/build.gradle.kts",
+    "line": 64,
+    "author": "greeffer"
+  },
+  {
+    "id": "df596000-f2a8-11f1-b722-57b4401946cd",
+    "body": "Configure the Secrets Gradle Plugin to use .env and .env.example files to match the convention used in Web projects.",
+    "file": "app/build.gradle.kts",
+    "line": 79,
+    "author": "greeffer"
+  },
+  {
+    "id": "3ff19db0-f2a9-11f1-b722-57b4401946cd",
+    "body": "Change to \"Photon Photo\"",
+    "file": "settings.gradle.kts",
+    "line": 24,
+    "author": "greeffer"
+  },
+  {
+    "id": "7051cd40-f2a9-11f1-b722-57b4401946cd",
+    "body": "we need a new logo, this one is ugly",
+    "file": "app/src/main/res/drawable/ic_launcher_foreground.xml",
+    "line": 5,
+    "author": "greeffer"
+  },
+  {
+    "id": "8fe39e90-f2a9-11f1-b722-57b4401946cd",
+    "body": "This is too small, can we make it biger? like 550px?",
+    "file": "app/src/main/res/drawable/ic_launcher_foreground.xml",
+    "line": 3,
+    "author": "greeffer"
+  },
+  {
+    "id": "b22c2b70-f2a9-11f1-b722-57b4401946cd",
+    "body": "Boring! Can we have a light colored grid on a dark background or something instead?",
+    "file": "app/src/main/res/drawable/ic_launcher_background.xml",
+    "line": 3,
+    "author": "greeffer"
+  }
+]

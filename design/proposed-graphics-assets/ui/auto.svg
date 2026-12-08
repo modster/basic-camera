@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+    <!-- A rune: sharp legs -->
+    <path d="M5.5 20 12 4l6.5 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="butt"
+        stroke-linejoin="miter" />
+    <!-- Crossbar: solid -->
+    <rect x="7.94" y="13.2" width="8.12" height="1.6" fill="currentColor" />
+</svg>

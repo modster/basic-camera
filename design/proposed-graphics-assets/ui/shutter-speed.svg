@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+    <!-- Dial -->
+    <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5" />
+    <!-- Dial graduations: sharp caps -->
+    <path d="M12 4v1.6M20 12h-1.6M12 20v-1.6M4 12h1.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" />
+    <!-- Sweep needle (filled wedge) -->
+    <path d="M12 5.8 13.05 12.3h-2.1L12 5.8Z" fill="currentColor" />
+    <circle cx="12" cy="12" r="0.9" fill="currentColor" />
+</svg>

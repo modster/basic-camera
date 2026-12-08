@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" fill="none">
+    <!-- Adaptive-safe framing of mark-hex-aperture: blades scaled 8/11 (r44 -> r32) so the artwork
+         sits inside the 66dp safe circle; decorative ghost ring dropped (launcher masks would clip it) -->
+    <path id="bladeA" d="M86 54 70 81.71 54 66.36 64.69 60.18Z" fill="#61DFCD" />
+    <use href="#bladeA" transform="rotate(120 54 54)" />
+    <use href="#bladeA" transform="rotate(240 54 54)" />
+    <path id="bladeB" d="M86 54 70 81.71 54 66.36 64.69 60.18Z" fill="#39A794" transform="rotate(60 54 54)" />
+    <use href="#bladeB" transform="rotate(120 54 54)" />
+    <use href="#bladeB" transform="rotate(240 54 54)" />
+    <!-- Sensor core -->
+    <circle cx="54" cy="54" r="3.27" fill="#E8F0FF" />
+</svg>

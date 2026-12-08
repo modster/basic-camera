@@ -1,0 +1,3 @@
+# Design Assets and Guidelines
+
+This directory contains all design assets and guidelines for the project, including graphics, icons, and documentation on design decisions and standards. Before making changes to these files get feedback from someone in charge. If you need to make a mockup or prototype create a new directory within this folder to keep it organized and separate from the main design assets.

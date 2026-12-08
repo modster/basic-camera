@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+    <!-- Camera body -->
+    <path
+        d="M9 3 7.3 5.5H4.5A2.5 2.5 0 0 0 2 8v10.5A2.5 2.5 0 0 0 4.5 21h15a2.5 2.5 0 0 0 2.5-2.5V8a2.5 2.5 0 0 0-2.5-2.5h-2.8L15 3H9Z"
+        stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+    <!-- Lens -->
+    <circle cx="12" cy="12.5" r="3.4" stroke="currentColor" stroke-width="1.5" />
+    <circle cx="12" cy="12.5" r="1.2" fill="currentColor" />
+    <!-- Status LED -->
+    <circle cx="17.8" cy="8.4" r="0.9" fill="currentColor" />
+</svg>

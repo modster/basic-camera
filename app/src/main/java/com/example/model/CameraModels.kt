@@ -10,6 +10,7 @@ enum class FlashModeOption {
     AUTO,
     ON,
     OFF,
+    // TODO: Implement TORCH mode
 }
 
 enum class TimerOption(val seconds: Int, val badgeText: String?) {

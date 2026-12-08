@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+    <!-- Crown button -->
+    <rect x="10.5" y="2" width="3" height="2.6" rx="0.8" fill="currentColor" />
+    <!-- Dial -->
+    <circle cx="12" cy="13" r="7.5" stroke="currentColor" stroke-width="1.5" />
+    <!-- Countdown sector: solid wedge -->
+    <path d="M12 13V7a6 6 0 0 1 5.8 4.45L12 13Z" fill="currentColor" />
+</svg>

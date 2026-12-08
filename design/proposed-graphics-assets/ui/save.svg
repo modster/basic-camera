@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+    <!-- Drop arrow: solid -->
+    <path d="M10.4 3.5h3.2v6.6H16L12 15.8 8 10.1h2.4V3.5Z" fill="currentColor" />
+    <!-- Open tray: sharp corners -->
+    <path d="M4.5 14v6.5h15V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt"
+        stroke-linejoin="miter" />
+</svg>
